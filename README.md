@@ -18,6 +18,8 @@ Random Forest :
 - modele_final.py : le modele final avec les meilleurs hyperparametres, teste sur le test et enregistre dans le registry
 
 Regression logistique :
+- Regression.py : optimisation de la regression logistique avec optuna, 30 trials, tout est enregistre dans mlflow (run parent study_LogisticRegression et les runs trial_0 a trial_29), puis le modele final est re entraine sur train + validation et teste sur le test (run LogisticRegression_final_test)
+- hyperparametres testes : C entre 0.001 et 100, solver liblinear ou lbfgs, class_weight None ou balanced (penalty l2 et max_iter 1000)
 
 
 ## Installer
@@ -29,6 +31,7 @@ pip install optuna
 
 ## Lancer le serveur mlflow
 
+Pour Lilou :
 conda activate mlflow-env
 mlflow ui
 
@@ -37,6 +40,11 @@ ca ouvre mlflow sur http://127.0.0.1:5000
 dans les scripts on met :
 mlflow.set_tracking_uri(uri="http://127.0.0.1:5000")
 mlflow.set_experiment("Telco_Customer_Churn_Optuna")
+
+Pour Jules : 
+python -m mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts
+
+ca ouvre aussi mlflow sur http://127.0.0.1:5000, et Regression.py utilise le meme set_tracking_uri et la meme experience Telco_Customer_Churn_Optuna
 
 ## Refaire le meilleur modele
 
