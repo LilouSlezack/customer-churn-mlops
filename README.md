@@ -51,10 +51,11 @@ ca ouvre aussi mlflow sur http://127.0.0.1:5000, et Regression.py utilise le mem
 1. lancer mlflow ui
 2. lancer optuna_random_forest.py (ca fait le run parent study_RandomForest et les 30 runs trial_0 a trial_29)
 3. lancer modele_final.py (ça re entraine le modele sur train + validation et ça enregistre dans le registry sous le nom churn_random_forest)
+4. pour la comparaison, lancer Regression.py (ca fait le run parent study_LogisticRegression avec les 30 runs trial_0 a trial_29, puis le run LogisticRegression_final_test sur le test)
 
 (attention il faut changer le chemin du csv dans prepare_data.py car c est le chemin de mon ordi)
 
-Le meilleur trial c est le trial_24 avec :
+Random Forest : Le meilleur trial c est le trial_24 avec :
 - n_estimators = 242 
 - max_depth = 17
 - min_samples_split = 11
@@ -68,3 +69,20 @@ Resultats sur le test :
 - recall = 0.77
 - f1 = 0.63
 - auc = 0.84
+
+Regression logistique : le meilleur trial c est le trial_27 avec :
+- C = 0.0172
+- solver = liblinear
+- class_weight = balanced
+- penalty = l2, max_iter = 1000
+
+Resultats sur le test :
+
+- accuracy = 0.74
+- precision = 0.51
+- recall = 0.78
+- f1 = 0.62
+- auc = 0.84
+
+## Comparaison et meilleur modele :
+Sur la validation les deux modeles ont presque le meme f1 (0.636 pour la random forest et 0.637 pour la regression), donc on a departage avec le test. Sur le test la random forest est meilleure (f1 0.63 contre 0.62, accuracy 0.76 contre 0.74, precision 0.53 contre 0.51). La regression trouve un peu plus de clients qui partent (recall 0.78 contre 0.77) mais avec plus de fausses alertes. On garde donc la random forest du trial_24, elle est enregistree dans le registry sous le nom churn_random_forest (version 1).
